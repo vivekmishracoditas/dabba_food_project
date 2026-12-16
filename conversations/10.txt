@@ -1,0 +1,92 @@
+=====================================================================
+Conversation 10
+Date: 2026-12-16
+Topic: Closing the ledger gap - absorbed cancellations
+=====================================================================
+
+USER:
+The ledger gap
+
+CLAUDE:
+Designed the fix and rewrote architecture.md section 4.6, which grew
+from a flagged problem into a full design (4.6.1 - 4.6.5).
+
+THE PROBLEM RESTATED
+  D-2 / D-16 make the cook absorb the customer's first 5 late
+  cancellations a month. What the cook loses is ingredients already
+  bought - money that never passes through Dabba. The platform
+  collects nothing and pays nothing, so there is nothing to post. The
+  cook's payout is just smaller, with no line explaining why.
+
+THREE CONSEQUENCES
+  1. The cook cannot see the cost, only feel it.
+  2. Finance cannot report it, and that number is the leading
+     indicator of cook churn.
+  3. The incentive is inverted - the allowance is counted per
+     customer, the cost lands on whichever cook was allocated. The
+     party causing the loss is insulated; the party bearing it had no
+     part in the decision.
+
+  Point 3 is the pilot failure rehearsing itself.
+
+EXPOSURE
+  Per-customer-per-month is looser than it sounds. A single-box
+  customer on a 22-working-day month can late-cancel 5 times every
+  month forever without paying a rupee - 22.7% of their meals, every
+  one at a cook's expense.
+
+THE DESIGN - FOUR LAYERS
+  Layer 1 (mandatory)  CancellationEvent record outside the money
+                       ledger. Deliberately not a financial posting -
+                       inventing a posting for money that never moved
+                       is what makes books untrustworthy. A
+                       first-class, queryable fact instead.
+  Layer 2 (mandatory)  Surface it to all three parties: an explicit
+                       line on the cook statement, absorbed-cost
+                       alerting on the ops dashboard, and a message to
+                       the customer at the moment of cancelling -
+                       "3rd of 5 this month, your cook absorbs the
+                       cost". Making the externality visible to the
+                       person causing it is the cheapest intervention
+                       available.
+  Layer 3 (policy)     Platform reimburses ingredient cost:
+                       Dr Cook support expense / Cr Cook payable.
+                       Now it is in the ledger and on the payout.
+  Layer 4 (policy)     Curb chronic cancellers - warning, reduced
+                       allowance, then charged from the first.
+                       Without it, Layer 3 just moves the cost from
+                       cooks to the platform.
+
+COSTING LAYER 3
+  Reduces to one expression, independent of scale and box price:
+    cost / commission revenue = (I/P) x L x (1-R) / c
+  With a 0.40 ingredient ratio and 15% commission, that is
+  2.67 x L x (1-R):
+
+    L=2%  R=50%  ->  2.7% of commission revenue
+    L=5%  R=50%  ->  6.7%
+    L=5%  R=20%  -> 10.7%
+    L=10% R=20%  -> 21.3%
+
+  Cheap insurance at the low end, unaffordable at the high end. The
+  decision turns entirely on two numbers the pilot already measured
+  and we do not have. Strongest case yet for open item 6.
+
+A FREE RULE FROM DATA ALREADY CAPTURED
+  The READY handoff event says exactly when the box was cooked.
+  Recommendation: a cancellation arriving after READY always charges
+  the customer, regardless of remaining allowance. The meal exists;
+  the loss is the whole box, not the ingredients. Defensible, trivial
+  to explain - "once your cook has made it, it's yours" - and it
+  protects cooks from the worst case at no cost to the platform.
+  Added READY -> CANCELLED_CHARGED to the state machine.
+
+ALSO UPDATED
+  Section 13 item 1 now points at the design rather than the problem.
+  Arithmetic verified: all four table rows and the 22.7% figure.
+  Mermaid re-checked after the state machine edit.
+
+NEEDS SIGN-OFF
+  Layers 1 and 2 are necessary whatever the policy. Layers 3 and 4,
+  and the post-READY rule, change D-2 / D-16 and need Aniruddha's
+  agreement.

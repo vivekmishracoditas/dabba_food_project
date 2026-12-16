@@ -1,0 +1,52 @@
+=====================================================================
+Conversation 15
+Date: 2026-12-16
+Topic: Tech stack confirmed - TypeScript
+=====================================================================
+
+USER:
+Confirm TypeScript
+
+CLAUDE:
+Recorded as D-22 and propagated through every document.
+
+D-22 TECHNOLOGY STACK - DECIDED
+  Backend      Node + NestJS, PostgreSQL, SQL-first data access,
+               pg-boss for jobs
+  Ops console  React + Vite
+  Mobile       React Native + Expo, Android-first
+  Shared       pnpm monorepo, Zod schemas shared server and client
+
+DOCUMENTS UPDATED
+  decisions.md       D-22 appended with reasoning and what it unblocks
+  techstack.md       status changed from RECOMMENDATION to CONFIRMED
+  architecture.md    section 11 retitled from "pending confirmation"
+                     to "confirmed", pointing at techstack.md
+  readiness.md       item 1 marked RESOLVED; item 2 reframed
+  BLOCKERS.md        items 1 and 2 removed from the wave-blocking
+                     table
+
+NOTED HONESTLY, ONCE
+  The proposal held that readiness item 2 - who maintains this after
+  handover - should be the tiebreaker against Django, whose admin
+  would have covered part of the ops console for free. Item 2 is
+  still unanswered and the stack was confirmed anyway. That is a
+  legitimate call; it simply converts item 2 from an architectural
+  question into a handover and training one. If the inheriting team
+  turns out to be Python-first, that is a conversation about support,
+  not about rebuilding.
+
+UNCHANGED REGARDLESS OF STACK
+  PostgreSQL. Integer minor units for money. Property-based testing
+  for the ledger and the allocation engine.
+
+WHAT THIS UNBLOCKS
+  SYS-001 repository and engineering conventions
+  SYS-002 local development environment and seed data
+  SYS-003 CI pipeline
+  and therefore all of Wave 0 code.
+
+  Wave 0 now has only two remaining blockers, both on the design
+  side: app language and the cook/rider literacy model. Neither
+  touches the backend, so Phase 0 - the ledger and the allocation
+  engine - can start immediately.

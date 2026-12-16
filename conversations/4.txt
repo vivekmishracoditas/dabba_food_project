@@ -1,0 +1,81 @@
+=====================================================================
+Conversation 4
+Date: 2026-12-16
+Topic: Dabba discovery call - requirements extraction
+=====================================================================
+
+USER:
+[Pasted a discovery call transcript, auto-generated, for a venture
+called "Dabba" - a home-cook tiffin subscription marketplace.
+Attendees: Aniruddha (founder), Rahul (operations), Mitul (delivery),
+Shatakshi (finance), Vandith (discovery lead).]
+
+"understand the requirement and make the requirement proper and list
+here what we should build"
+
+CLAUDE:
+Turned the transcript into a structured requirements document and a
+phased build list. Written to:
+
+  /Users/apple/Desktop/AIAssignment/requirements.md
+
+WHAT DABBA IS
+A two-sided marketplace for daily home-cooked lunch. Home cooks sell a
+monthly subscription; office workers and students receive a tiffin
+every working day. Dabba handles discovery, daily matching, delivery,
+money, and the guarantee that lunch arrives.
+
+REQUIREMENTS CAPTURED (tagged [S]tated / [I]nferred / [G]ap)
+  Subscriber  CUST-1  .. CUST-14
+  Cook        COOK-1  .. COOK-9
+  Delivery    DEL-1   .. DEL-6
+  Money       MON-1   .. MON-9
+  Operations  OPS-1   .. OPS-4
+  Clients     APP-1   .. APP-5
+
+THREE CONSTRAINTS THAT SHAPE THE DESIGN
+  1. The guarantee + the hard capacity ceiling + frequent cook dropout
+     cannot all hold unless spare capacity is deliberately reserved.
+     The allocator must cap allocation below total declared capacity,
+     and someone must decide who pays to carry that reserve.
+  2. Advance subscription money is a liability, not revenue. This is
+     almost certainly why Shatakshi's books do not tally. Needs a
+     double-entry ledger with immutable postings, not balance fields.
+  3. Fault attribution needs evidence captured at handoff - cook marks
+     ready, rider confirms pickup, rider confirms delivery - surviving
+     a dead network. Without it the compensation policy is
+     unenforceable.
+
+BLOCKING CONTRADICTIONS RAISED
+  - Launch scale: Aniruddha said 2,000 subscribers, Rahul said 50,
+    Aniruddha said "that's what I said". The arithmetic favours Rahul:
+    15 home cooks produce roughly 300-750 meals/day, so 2,000 daily
+    subscribers would need ~133 meals per cook, which is a commercial
+    kitchen and violates the one rule the team called non-negotiable.
+    Either the subscriber count, the cook count (~70 needed) or the
+    guarantee has to give. Blocks design.
+  - The cut-off time is not a UX deadline, it is the line where cost
+    transfers. Rahul's unanswered question - "then who pays for the
+    sabzi" - needs a policy on each side of it.
+  - Smaller: commission rate, referral mechanism, shared-subscription
+    semantics, whether allergy declarations are a filter or a safety
+    guarantee, definition of "working day", serviceable area, timeline.
+
+FLAGGED THOUGH NOBODY RAISED IT
+  FSSAI registration for the home kitchens, food-safety liability, GST
+  on commission, a box deposit to make losses accountable, and the
+  fact that the "guaranteed lunch" promise has no stated remedy.
+
+PROPOSED BUILD
+  Phase 0 - headless, against pilot data: the fulfilment engine
+            (daily allocation and reallocation under constraints) and
+            the ledger. These are where the pilot broke.
+  Phase 1 - subscriber app, cook app, offline-first rider app, ops
+            console with the finance module folded in.
+  Phase 2 - ratings with cold-start fairness, referrals, automated
+            compensation and fault chargeback, box deposit accounting,
+            demand forecasting.
+
+NOTED
+  The call ended early. Pricing was never covered and no timeline was
+  given - Aniruddha dropped off mid-question.

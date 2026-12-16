@@ -1,0 +1,39 @@
+=====================================================================
+Conversation 8
+Date: 2026-12-16
+Topic: Defaults accepted
+=====================================================================
+
+USER:
+Accept defaults
+
+CLAUDE:
+Recorded the seven defaults as D-15..D-21 in decisions.md and closed
+the open list for Phase 0.
+
+  D-15  Cut-off              22:00 the night before
+  D-16  "First 5" scope      per customer, per calendar month
+  D-17  Diet on shared sub   per box, not per subscription
+  D-18  Comp box funded by   party at fault; platform if unattributable
+  D-19  Cash                 UPI for advance, cash for one-offs only
+  D-20  Commission           15%, configurable per cook
+  D-21  Allocation ceiling   80% of declared capacity
+
+D-17 resolves the D-3 / D-6 conflict - diet attaches to the box, which
+is the superset, so a 3-box subscription can carry 3 dietary profiles
+and the all-same case costs nothing extra.
+
+D-15 noted: 22:00 does not cover the "wakes up with fever" case. That
+is a post-cut-off cancellation and falls to D-2 - resale first, then
+the cook's monthly allowance of five, then the customer pays.
+
+STATUS
+  Phase 0 is unblocked. No code written - still holding for the
+  explicit go-ahead, as instructed.
+
+  Nine items remain open for Phase 1 and none block Phase 0: stack,
+  maintainer, city, app language, devices, pilot data, timeline and
+  budget, delivery window, rider count.
+
+  Pilot data remains the highest-value ask - it is what tells us
+  whether the 80% ceiling in D-21 is set anywhere near right.

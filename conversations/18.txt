@@ -1,0 +1,80 @@
+=====================================================================
+Conversation 18
+Date: 2026-12-16
+Topic: Settling choice or assignment (readiness item 10)
+=====================================================================
+
+USER:
+Choice or assignment
+
+CLAUDE:
+Settled it as D-23 and made the engine implement it in the same pass,
+so the decision is executable rather than only written down.
+
+THE DECISION
+  Assignment is the contract. Choice is a weighted preference.
+
+  The platform assigns every box nightly. A customer may name a
+  preferred cook, which the engine honours wherever capacity, diet
+  and radius allow - and overrides rather than let the guarantee
+  fail. The guarantee is made by the PLATFORM, not by any cook, and
+  is stated to the customer in those words.
+
+WHAT DECIDED IT
+  1. CUST-1 says the customer FINDS a cook near them. Finding is
+     discovery, not binding. The founders' own words.
+  2. A hard choice and the guarantee cannot both hold while COOK-6
+     is true. The first morning a chosen cook is ill, either the
+     choice was never real or the promise breaks. The D-21 reserve
+     does not help - headroom in cook B is unreachable if the
+     customer chose cook A.
+  3. At 15 cooks, hard choice destroys the pool. Popular cooks fill
+     in hours, others idle, and the engine's entire value disappears.
+
+  What the customer actually wants is cuisine, spice, consistency,
+  and knowing who cooks their food. All four survive assignment.
+
+  What the cook gets: a named preference plus high continuity means
+  a liked cook keeps their customers. Cook supply is the binding
+  constraint, so cook retention matters more than customer
+  selection. COOK-8 is served by the same mechanism - an unchosen
+  cook still gets allocated, which a pure marketplace never does.
+
+IMPLEMENTED, NOT JUST DOCUMENTED
+  preferredCookId on the box demand, as an arc cost:
+    preferred cook  -800   an explicit ask outranks history
+    yesterday's cook -500  continuity
+    distance         +10/km  breaks ties between strangers
+
+  Both relationship weights dwarf distance deliberately: breaking a
+  cook relationship costs more in churn than kilometres cost in
+  fuel. All three are estimates awaiting pilot data.
+
+  Five new tests, 13 in the allocation suite, 45 overall. The one
+  that matters: when the named cook is unavailable the customer is
+  STILL FED, and preferenceOverridden is flagged so it can be
+  explained - "Sunita is unwell, Priya is cooking for you" - rather
+  than silently swapped.
+
+CONSEQUENCES
+  - Subscriber home screen is "your cook today", not a browser.
+    Browse survives as signup-time discovery and for surplus boxes.
+  - S3 gains a requirement: an overridden preference must be shown
+    with its reason. A silent swap is what D-23 rules out.
+  - One segment is not served: a customer who insists on exactly one
+    cook and refuses substitutes cannot have the guarantee. A later
+    "named cook, no delivery guarantee" tier could serve them.
+    NOT at launch.
+
+UNBLOCKED
+  DES-004, APP-002, BE-014, screens S3 and S4.
+  Blocked screens fell from 24 to 22 - the remainder are all in the
+  cook and rider apps, waiting on language and literacy (items 6, 7).
+
+REJECTED
+  - Hard choice with substitution on dropout: the current ambiguity
+    dressed as a decision. Breaks about as often as cooks fall ill,
+    and each break reads to the customer as a lie.
+  - Pure assignment with the cook hidden: holds the guarantee, kills
+    the proposition. Becomes a canteen, and cooks lose their reason
+    to stay.

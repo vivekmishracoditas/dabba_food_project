@@ -1,0 +1,98 @@
+=====================================================================
+Conversation 20
+Date: 2026-12-16
+Topic: Language and literacy (readiness items 6 and 7)
+=====================================================================
+
+USER:
+Language and literacy
+
+CLAUDE:
+These were tracked as one blocker and they are two. Separating them
+released 22 of the 24 screens they were holding.
+
+THE REFRAME
+  LANGUAGE is WHICH WORDS. It needs a fact nobody has - which
+  languages the 15 cooks and the riders actually read - and that
+  depends on the city, which is also undecided.
+
+  LITERACY is WHETHER WORDS WORK AT ALL. It needs no fact. It is an
+  interface decision and could have been made at any point.
+
+  Treating them as one blocker held 22 screens hostage to a question
+  only one of them asks.
+
+DECISION 1 - LITERACY (needs nothing, decided now)
+  Cook and rider apps are designed to work WITHOUT READING. Not
+  "with large text", not "with simple words". Without reading as the
+  default path, text as a supporting channel.
+
+  Written up as literacy-charter.md, binding on DES-002, DES-003 and
+  every cook and rider screen. Ten rules, the load-bearing ones:
+
+    - Numerals, never words, for every quantity
+    - No element is text-only: icon + colour + text, in that order.
+      Remove the text from a mock-up; if it breaks, it is not done
+    - Photographs instead of descriptions. A rider identifies a drop
+      by a photo of the door, not an address string - addresses are
+      the worst offender in this domain
+    - One action per screen on the critical path
+    - State is colour AND position, never a word
+    - Voice for anything that must be composed
+    - No free text is ever required
+    - Every screen tested with real cooks BEFORE it is built
+
+DECISION 2 - LANGUAGE (needs the city, does not block)
+  English + Hindi at launch. Hindi has the widest reach across
+  Indian cities and is the safest single Indic default before the
+  city is known. The city's state language is added when the city
+  is chosen - a content task, not a build task, PROVIDED the next
+  part holds.
+
+WHAT MAKES THE THIRD LANGUAGE CHEAP
+  No API response ever carries display prose.
+
+  The server sends a CODE and its DATA - BOX_LATE { minutesLate } -
+  and the client renders it. It never sends "Your lunch is running
+  20 minutes late", because a sentence composed on the server cannot
+  be translated, cannot be replaced by an icon, and cannot be read
+  aloud in a language the server did not know about.
+
+  Built: packages/contracts/src/messages.ts - 25 message codes
+  across four audiences, plus reason codes. Every cook and rider
+  message is flagged literacyCritical, and a test ENFORCES that
+  rather than trusting it.
+
+  Enforced: a third CI guard. A prose-shaped string literal in
+  @dabba/contracts fails the build. Negative-tested both ways -
+  "Sunita is unwell today" is rejected, "BOX_LATE" and
+  "@dabba/contracts" pass.
+
+  Retrofitting this costs weeks. Having it from the first commit
+  costs nothing.
+
+ONE GUARD CORRECTION
+  The prose guard's first version flagged test NAMES, which are
+  prose nobody ever reads as a user. Scoped to shipped code and
+  re-proved it still catches a real violation.
+
+66 TESTS GREEN. Three guards passing.
+
+SCREENS: 22 of 63 BLOCKED -> 2
+  Only S20 (pause billing rule) and C12 (how D-9's constraint is
+  shown to cooks) remain, and both are small.
+
+WHAT IS STILL UNKNOWN, AND WHAT IT BLOCKS
+  Which languages the cooks read   -> fills a file
+  Whether they have Android phones -> device targeting, before
+                                      APP-009
+  The launch city                  -> the third language
+  None of these block design or the app shells.
+
+REJECTED
+  - English-only at launch, translate later. Every screen would be
+    designed around English sentence lengths and the retrofit would
+    be a redesign. It also silently selects for the most literate
+    cooks, which is the opposite of what COOK-9 intends.
+  - Waiting for the city before designing. The literacy rules are
+    city-independent, and they are the part that changes screens.

@@ -1,0 +1,41 @@
+=====================================================================
+Conversation 5
+Date: 2026-12-16
+Topic: Dabba - blockers list
+=====================================================================
+
+USER:
+give me the blockers, to the point and less words
+
+CLAUDE:
+Gave the condensed blocker list, split into what blocks design versus
+what blocks Phase 1 build versus legal.
+
+BLOCKS DESIGN (cannot start without answers)
+  1. Scale - 2,000 subscribers or 50? 15 cooks produce 300-750
+     meals/day. 2,000 is arithmetically impossible without breaking
+     the capacity rule or adding ~55 more cooks.
+  2. Cut-off time - what time, and who pays for ingredients already
+     bought when someone cancels after it (customer / cook / Dabba).
+  3. Shared subscription - one payer many eaters? separate boxes?
+     different diets? different addresses?
+  4. Reserve capacity - the guarantee needs spare cooks held back.
+     Who funds the idle capacity.
+
+BLOCKS PHASE 1 BUILD
+  5. Commission rate - never discussed.
+  6. Allergy declarations - search filter or safety guarantee.
+  7. Guarantee remedy - what the customer actually gets when lunch
+     fails to arrive.
+  8. Payment rails - UPI / cards / autopay mandate / cash.
+  9. Cook price change mid-subscription - honour old price or re-quote.
+ 10. Referral reward - undecided.
+ 11. "Working day" definition and serviceable area.
+
+LEGAL, NEEDS A LAWYER NOT AN ENGINEER
+ 12. FSSAI registration for 15 home kitchens.
+ 13. Food-safety liability - cook or platform.
+ 14. GST on commission and payouts.
+
+MISSING
+ 15. Timeline - Aniruddha dropped off mid-question.

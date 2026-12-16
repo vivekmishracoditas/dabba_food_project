@@ -1,0 +1,49 @@
+=====================================================================
+Conversation 7
+Date: 2026-12-16
+Topic: Readiness check before development
+=====================================================================
+
+USER:
+do you have everything you need to start the development, do not start
+code until I give you go ahead
+
+CLAUDE:
+Acknowledged - no code written, waiting for go-ahead.
+
+ASSESSMENT: Phase 0 yes, Phase 1 no.
+
+CAN START NOW (Phase 0 - domain model, fulfilment engine, ledger)
+  The 7 open items are all parameters, not unknowns. Each can carry a
+  documented default and be changed without rework. The one that is
+  genuinely a schema decision - mixed diets in a shared subscription -
+  is resolved by modelling diet per box, which is the superset and
+  fits either answer.
+
+MISSING BEFORE PHASE 1 APPS - never discussed in the call
+  1. Tech stack and platform - native vs cross-platform, backend,
+     cloud. Nothing said at all.
+  2. Who maintains this after handover - affects every technology
+     choice made.
+  3. City - determines maps, language, payment behaviour.
+  4. App language - a cook app in English will not be used by many
+     home cooks. Likely needs Hindi or the local language.
+  5. Devices - do all 15 cooks and the riders have Android
+     smartphones? The rider app is useless otherwise.
+  6. Pilot assets - any data, spreadsheets, existing system, WhatsApp
+     history? Phase 0 is meant to be validated against real pilot
+     data; without it we validate against invented data.
+  7. Timeline and budget - Aniruddha dropped off before giving either.
+  8. Delivery window - "before lunch" needs an actual clock time.
+  9. Rider count and expected route size.
+
+DEFAULTS PROPOSED FOR THE 7 OPEN ITEMS
+  Cut-off            22:00 the night before (cooks shop early morning)
+  "First 5" scope    per customer, per calendar month
+  Mixed diets        diet per box, not per subscription
+  Comp box funded by the party at fault; platform if unattributable
+  Cash               UPI for the monthly advance, cash for one-offs
+  Commission         15%, configurable per cook
+  Launch cap         80% of declared capacity
+
+Awaiting go-ahead and answers on the Phase 1 items.

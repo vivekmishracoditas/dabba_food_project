@@ -1,0 +1,61 @@
+=====================================================================
+Conversation 12
+Date: 2026-12-16
+Topic: Session paused - resume point
+=====================================================================
+
+USER:
+now create a folder userstories -
+in this folder, you will create the user stories for all the
+independent tasks and works in our requirement, you will create the
+userstories which should be picked in order, the backend, frontend,
+App, system, tester, consider everything and create the user stories,
+also create the folders for backend and frontend and other things,
+full tasks should be defined in their folder including design
+
+[then interrupted]
+we need to pause the session, can you start again
+
+CLAUDE:
+Stopped cleanly. The userstories work had not written anything yet -
+no partial folder, nothing to clean up. All existing documents are
+complete and consistent.
+
+STATE OF THE WORK AT PAUSE
+  /Users/apple/Desktop/AIAssignment/
+    requirements.md    61 requirements, tagged [S]/[I]/[G]
+    decisions.md       D-1..D-21, all answered and accepted
+    architecture.md    13 sections, section 4.6 fully designed
+    readiness.md       25 pending items in seven groups
+    conversations/     1.txt .. 12.txt
+
+NEXT TASK, NOT STARTED
+  Create /Users/apple/Desktop/AIAssignment/userstories/ with
+  subfolders for design, system, backend, frontend, apps and qa,
+  holding roughly 88 user stories in a single pick-in-order sequence.
+
+  Planned shape, agreed in approach but not yet built:
+    design/    ~10  screen inventory, design system, localisation,
+                    per-app screen sets, states
+    system/    ~9   repo, dev env, CI, secrets, migrations,
+                    observability, alerting, backup, CD
+    backend/   ~29  money primitives, ledger, domain, allocation
+                    engine, delivery, payments, marketplace,
+                    reconciliation
+    frontend/  ~10  ops console and finance screens
+    apps/      ~19  subscriber 8, cook 5, rider 6
+    qa/        ~11  strategy, invariant tests, pilot replay, chaos,
+                    e2e, device matrix, literacy, security, UAT
+
+  Each story to carry: id, track, wave, depends-on, blocks, size,
+  traced requirement ids and decision ids, a story in actor/action/
+  value form, Given-When-Then acceptance criteria per the project's
+  inception rules, technical notes, done-when checklist and an
+  explicit out-of-scope.
+
+  Plus README.md as the ordered pick list across all tracks, and
+  BLOCKERS.md mapping the 25 readiness items to the waves they hold up.
+
+TO RESUME
+  Say "continue the user stories" and the work starts from here -
+  nothing needs redoing.

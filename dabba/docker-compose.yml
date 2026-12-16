@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: dabba-db
+    environment:
+      POSTGRES_USER: dabba
+      POSTGRES_PASSWORD: dabba
+      POSTGRES_DB: dabba
+    ports:
+      - "5432:5432"
+    volumes:
+      - dabba-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dabba -d dabba"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  dabba-pgdata:

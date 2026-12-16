@@ -1,0 +1,63 @@
+=====================================================================
+Conversation 13
+Date: 2026-12-16
+Topic: User story backlog
+=====================================================================
+
+USER:
+Continue now
+[resuming the paused user stories task]
+
+CLAUDE:
+Built the full backlog at:
+
+  /Users/apple/Desktop/AIAssignment/userstories/
+
+  README.md      the single pick order across all tracks
+  BLOCKERS.md    25 open questions mapped to the stories they hold up
+  system/    10  repo, dev env, CI, secrets, migrations, observability,
+                 alerting, backup, CD, mobile distribution
+  design/    10  screen inventory, design system, localisation and
+                 literacy, per-app screen sets, states
+  backend/   33  money primitives, ledger, domain, allocation engine,
+                 delivery, payments, marketplace, reconciliation
+  frontend/  10  ops console and finance screens
+  apps/      20  subscriber 8, cook 5, rider 7
+  qa/        11  strategy, invariants, pilot replay, chaos, e2e,
+                 reconciliation, devices, literacy, load, UAT
+
+  94 stories total.
+
+STORY FORMAT
+  Each carries track, wave, pick order, size, dependencies, the
+  requirement and decision ids it implements, the story in actor /
+  action / value form, why it exists, Given-When-Then acceptance
+  criteria per the project's inception rules, technical notes, a
+  done-when checklist and an explicit out-of-scope list.
+
+ORDERING
+  Eight waves, 0 to 7. Within a wave the order is System, Design,
+  Backend, Frontend, Apps, QA. Every story has a single global pick
+  number so a team can always take the next unclaimed row.
+
+DEPENDENCY VALIDATION
+  Ran automatically. Found and fixed three sequencing errors where a
+  story depended on something scheduled later:
+    SYS-006 observability depended on route building - repointed to
+            the meal order lifecycle, which is what it actually needs
+    BE-023  UPI collection moved to wave 4, since APP-002 subscribe
+            cannot take payment before collection exists
+    BE-029  surplus marketplace moved to wave 5, since BE-026's
+            waterfall needs resale to have been attempted first
+  Re-validated: no missing dependencies, no sequencing errors.
+
+BLOCKERS MAPPED
+  Six items hold up whole waves - choice-or-assignment, maintainer,
+  stack, app language, literacy model, pilot data. The rest hold up
+  named stories. Delivery window clock time was filed as a specific
+  blocker but behaves like a wave blocker: without it "late" is
+  undefined and fault attribution cannot run at all.
+
+  Also recorded what is NOT blocked, so work can start today - the
+  ops console track, the ledger, the allocation engine, and the test
+  strategy.

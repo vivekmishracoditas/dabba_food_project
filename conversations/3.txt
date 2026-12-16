@@ -1,0 +1,31 @@
+=====================================================================
+Conversation 3
+Date: 2026-12-16
+Topic: Set up conversation logging convention
+=====================================================================
+
+USER:
+create a folder conversations in that folder and going ahead for every
+conversation we will having, you need to create the conversation.txt
+files in that folder for our all conversations like - 1.txt, 2.txt
+
+I hope you understand my point
+
+CLAUDE:
+Understood. Created:
+
+  /Users/apple/Desktop/AIAssignment/conversations/
+
+Convention established going forward:
+  - One numbered .txt file per exchange (one user message plus my
+    reply), in order: 1.txt, 2.txt, 3.txt, ...
+  - Written at the time of the exchange, not batched at the end
+  - Each file records the date, the topic, the user's message
+    verbatim, and a summary of my response and any actions taken
+
+Backfilled 1.txt and 2.txt to cover the exchanges that happened
+before this convention was set, so the log is complete from the
+start of the session.
+
+This convention was also saved to persistent memory so it survives
+across sessions, not just this one.

@@ -1,0 +1,26 @@
+{
+  "name": "dabba",
+  "private": true,
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node tools/pm.mjs -r run build",
+    "test": "node tools/pm.mjs -r run test",
+    "typecheck": "node tools/pm.mjs -r run typecheck",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "check:boundaries": "node tools/check-boundaries.mjs",
+    "verify": "biome check . && node tools/check-boundaries.mjs && node tools/pm.mjs -r run build && node tools/pm.mjs -r run typecheck && node tools/pm.mjs -r run test",
+    "db:up": "docker compose up -d db",
+    "db:down": "docker compose down",
+    "db:reset": "docker compose down -v && docker compose up -d db",
+    "dev": "node tools/pm.mjs --filter @dabba/api run dev"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.0.0",
+    "typescript": "^5.6.0",
+    "vitest": "^3.0.0"
+  }
+}

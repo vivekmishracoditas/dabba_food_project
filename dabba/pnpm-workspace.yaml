@@ -1,0 +1,12 @@
+packages:
+  - "packages/*"
+  - "apps/*"
+
+# pnpm blocks dependency build scripts by default — a good supply-chain default.
+# Every entry below is a deliberate, reviewed exception. Keep the list short and
+# justify each addition in the pull request that makes it.
+# Add with: corepack pnpm approve-builds <pkg>
+#
+#   esbuild — Vitest's bundler; fetches its platform binary on install.
+allowBuilds:
+  esbuild: true

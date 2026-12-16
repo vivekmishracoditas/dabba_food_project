@@ -1,0 +1,83 @@
+=====================================================================
+Conversation 14
+Date: 2026-12-16
+Topic: Technology stack across all development types
+=====================================================================
+
+USER:
+can you list out tech stack you use for all kinds of development
+
+CLAUDE:
+Written in full to:
+
+  /Users/apple/Desktop/AIAssignment/techstack.md
+
+Still marked RECOMMENDATION pending confirmation - readiness items 1
+and 2. No version numbers given, because none could be verified in
+this session and quoting unchecked versions is worse than quoting
+none.
+
+THE PRINCIPLE
+  One small team, four clients, and the hard parts are a constrained
+  allocation problem and a ledger. That points at one language end to
+  end so domain types and validation are shared, and boring managed
+  infrastructure because there is no scale problem.
+
+SHARED
+  TypeScript strict, pnpm workspaces + Turborepo, Zod for schemas
+  shared server and client, Biome or ESLint+Prettier.
+
+BACKEND
+  Node LTS, NestJS (its modules map onto architecture.md section 1.2),
+  PostgreSQL, Drizzle or Kysely - deliberately SQL-first rather than a
+  heavy ORM, because the ledger needs raw constraints and triggers.
+  pg-boss for jobs so the nightly run is transactional with its data
+  and no Redis is needed. REST + OpenAPI. Hand-written min-cost
+  max-flow solver.
+
+FRONTEND - OPS CONSOLE
+  React + Vite, TanStack Query and Table, Mantine for dense internal
+  components. No language or literacy constraint on this track, which
+  is why it can proceed before readiness items 6 and 7.
+
+MOBILE
+  React Native + Expo, Android-first. expo-sqlite for the rider's
+  local store. Hand-written outbox rather than a sync framework.
+
+INFRASTRUCTURE
+  Managed PaaS or AWS Fargate, managed Postgres, Docker, Terraform,
+  GitHub Actions, Sentry, a managed metrics and log service.
+
+INTEGRATIONS
+  UPI candidates Razorpay / Cashfree / PhonePe - UNVERIFIED. SMS via
+  MSG91 or Twilio. WhatsApp via a BSP. Maps: Google or Mappls, with
+  Mappls noted as often stronger on Indian addressing. FCM for push.
+  All behind ports so any can be swapped.
+
+TESTING
+  Vitest, fast-check for property-based tests, Testcontainers,
+  Playwright, Maestro, Toxiproxy, k6.
+
+TWO CALLS WORTH NOTING
+  Hand-written solver - at 2,600 boxes and 70 cooks the graph is
+  tiny, the algorithm is well understood, and QA-003 must assert
+  invariants over it. Owning ~200 lines is cheaper than auditing a
+  black box, and it is the core IP.
+
+  Hand-written outbox rather than PowerSync / Electric / WatermelonDB
+  - those solve bidirectional replication with conflict resolution,
+  which we do not have. Our sync is a one-way queue of append-only
+  idempotent facts. About 300 lines, semantics fully controlled, and
+  it avoids betting the most failure-prone part of the product on a
+  dependency.
+
+THE ALTERNATIVE
+  Django + DRF, with Django admin covering a real slice of the ops
+  console for free - a genuine schedule advantage at this size. Costs
+  the shared types with the React Native clients. Mobile stays React
+  Native either way. This is why readiness item 2 decides item 1: a
+  team that will maintain this in Python should be handed Python.
+
+FIXED REGARDLESS OF STACK
+  PostgreSQL. Integer minor units for money. Property-based testing
+  for the ledger and the allocation engine.

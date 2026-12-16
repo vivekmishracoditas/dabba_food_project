@@ -1,0 +1,82 @@
+=====================================================================
+Conversation 11
+Date: 2026-12-16
+Topic: Readiness check before code and screen design
+=====================================================================
+
+USER:
+is everything ready before code start and design screens, what is
+pending
+
+CLAUDE:
+No - not everything. Wrote the full audit to:
+
+  /Users/apple/Desktop/AIAssignment/readiness.md
+
+SHORT ANSWER
+  Backend Phase 0 is ready the day the stack is confirmed. Screen
+  design is NOT ready, and the blocker is not styling - two
+  structural questions are open.
+
+READY NOW
+  Domain model, fulfilment engine, ledger, offline sync, handoff and
+  fault attribution, surplus marketplace, capacity gating. All
+  specified in architecture.md with 61 requirement ids and 21
+  decisions traced.
+
+25 PENDING ITEMS IN SEVEN GROUPS
+  Blocks code (1-5)
+    tech stack confirmation; who maintains it after handover; pilot
+    data; accounts and access (no repo, cloud, gateway or maps key
+    exists yet); timeline and budget.
+
+  Blocks screen design (6-10)
+    app language; cook and rider literacy model; devices and Android
+    floor; brand assets; and the choice-or-assignment conflict below.
+
+  Product decisions that become screens (11-17)
+    free trial mechanics; pause billing rule; box deposit; complaint
+    intake channel; cook onboarding self-serve or ops-led; menu
+    photography; notification channels.
+
+  Awaiting sign-off (18-22)
+    section 4.6 Layers 3 and 4; post-READY charging rule; per-box
+    address; how the cook app presents D-9 over COOK-4; delivery
+    window clock time.
+
+  Legal (23-25)
+    rider deduction lawfulness; FSSAI / liability / GST never
+    verified; the guarantee's remedy in the terms of service.
+
+THE BIGGEST FINDING - AN UNRECONCILED CONFLICT
+  CUST-1 says the customer finds a cook near them and subscribes.
+  The fulfilment engine assigns boxes to cooks nightly, treating
+  continuity as a soft preference optimisation can override. Both
+  cannot be true as written.
+
+    If the customer CHOOSES, their cook is a commitment the engine
+    must respect, capacity gating becomes per cook rather than per
+    area, and popular cooks fill up and close.
+
+    If the system ASSIGNS, the subscriber app stops being a
+    marketplace browser and becomes a signup flow, and discovery
+    means "food near you" not "pick your cook".
+
+  These are different products with different home screens. Nothing
+  in the subscriber app can be drawn until it is settled, and it is
+  genuinely ambiguous - "they find a cook near buy and subscribe"
+  sounds like choice, but every operational decision since has
+  assumed the system places people.
+
+RECOMMENDED ORDER
+  1. Settle choice-or-assignment - one conversation, unblocks the
+     whole subscriber app
+  2. Answer who maintains it, which answers the stack, which starts
+     Phase 0 code
+  3. Chase the pilot data - calibrates the D-21 ceiling and prices
+     the cook reimbursement
+  4. Answer language and literacy so cook and rider screens get
+     designed once
+  5. Produce a screen inventory and user flows - nothing blocks
+     starting this for the ops console, which has no language or
+     literacy constraint

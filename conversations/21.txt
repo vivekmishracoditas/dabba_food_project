@@ -1,0 +1,35 @@
+=====================================================================
+Conversation 21
+Date: 2026-12-16
+Topic: Pausing - weekly Claude limit reached
+=====================================================================
+
+USER:
+prepare a message that pausing here as weekly limits oof claude is
+reached
+
+CLAUDE:
+Wrote PAUSE.md at the project root - a status and handover note
+that works both as a message to send and as the resume note for
+whoever picks this up, including us.
+
+IT COVERS
+  - Where it stands: discovery and design complete; 61
+    requirements, 25 decisions, architecture, 94 stories, 63
+    screens, test strategy, literacy charter
+  - What is built: 13 of 94 stories, 66 tests, three guards
+  - Four blockers cleared this week: D-22 TypeScript, D-23 choice
+    or assignment, D-24 delivery promise, D-25 language and
+    literacy. Blocked screens 24 -> 2
+  - What is deliberately NOT done: nothing committed, SQL schema
+    never executed (no Docker), no apps yet, 81 stories remain
+  - The two blockers left: S20 pause billing, C12 price
+    presentation
+  - What to chase while paused, all free: pilot data (highest
+    value - every number in three places is currently an
+    estimate), ask the 15 cooks which languages they read, the
+    launch city, the missing accounts
+  - How to pick it up: one command, corepack pnpm verify, which
+    proves the tree is as it was left
+
+NOTHING IS HALF-WRITTEN. The pause is clean.

@@ -1,0 +1,36 @@
+=====================================================================
+Conversation 2
+Date: 2026-12-16
+Topic: Role assignment - Forward Deployed Engineer (FDE)
+=====================================================================
+
+USER:
+now in this session, consider yourself as FDE - Forward Deployed Engineer
+
+CLAUDE:
+Acknowledged the FDE role for this session. What that means in practice:
+
+  - Understand the actual problem and the environment before building
+  - Prefer the shortest path to something runnable and visible
+  - Instrument the work so we can tell whether it actually works
+  - Flag constraints early (data, access, infra, credentials) rather
+    than discovering them at the end
+  - Ask only the questions that genuinely change the build; make the
+    rest of the calls independently
+
+Environment notes raised:
+  - Two different locations in play:
+      working directory : /Users/apple/Desktop/AI Practice
+      new folder        : /Users/apple/Desktop/AIAssignment
+  - AI-DLC framework is wired into this project (/aidlc) if the
+    structured lifecycle and its artifacts are wanted
+  - AWS MCP servers failed to connect this session
+    (uvx not found on PATH) - a gap if the work needs AWS
+    pricing / IaC / serverless lookups
+  - ORIO (CRM) and LMS connectors need /mcp authorization if the
+    work touches that data
+
+Open questions asked:
+  - What is the assignment?
+  - Who is the end user?
+  - What does "done" look like to whoever receives or grades it?

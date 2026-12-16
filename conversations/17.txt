@@ -1,0 +1,75 @@
+=====================================================================
+Conversation 17
+Date: 2026-12-16
+Topic: "complete development for all phases"
+=====================================================================
+
+USER:
+complete development for all phases
+
+CLAUDE:
+Said plainly what the request means and then built the part that can
+actually be built.
+
+WHY "ALL PHASES" IS NOT A THING I CAN HAND OVER
+  94 stories across a backend, three React Native apps, an ops
+  console, infrastructure and a test suite. That is months of team
+  work, not one session. More importantly, a large part of it is
+  BLOCKED on questions nobody has answered:
+
+    - item 10, choice or assignment: blocks the subscriber home
+      screen and the stories behind it
+    - items 6 and 7, language and literacy: block all 24 cook and
+      rider app screens
+    - item 22, "before lunch" has no clock time: fault attribution
+      (D-18) cannot be implemented without it
+    - item 4, no cloud, payment or maps accounts exist
+    - Docker is not installed, so nothing database-backed runs here
+
+  Writing those stories anyway would mean inventing the answers, and
+  the inventions would be found months later by users.
+
+WHAT WAS BUILT INSTEAD
+  The two subsystems that are fully specified AND carry the real
+  risk - the ones that broke in the pilot.
+
+  BE-001  money primitives
+          Integer paise. No float can enter: decimals are parsed from
+          strings digit by digit, and rates are rationals (15/100,
+          never 0.15) so multiplication never leaves the integers.
+          split() conserves every paisa by largest remainder.
+
+  BE-002  the ledger
+          Append-only double entry. Advance money is a LIABILITY
+          drawn down per delivered meal - the fix for Shatakshi's
+          reconciliation failure. Idempotent posting, reversal
+          instead of edit, trial balance. Plus a SQL schema that
+          enforces the same rules again at the database, with
+          deferred constraint triggers and append-only rules.
+          NOT EXECUTED - no Docker.
+
+  BE-012  min-cost max-flow solver
+  BE-013  nightly allocation
+          A cook's declared capacity is the capacity of one arc.
+          COOK-3 holds because the graph cannot express a violation,
+          not because a later check remembers to look. Allergens and
+          service radius work the same way: an unsafe pairing has no
+          arc, so no price can buy it.
+
+  QA-002, QA-003  property tests over both.
+
+40 TESTS GREEN. THREE REAL DEFECTS FOUND BY THEM
+  1. A meal priced at 1 paisa rounds 15% commission to zero, and the
+     ledger rejected the resulting zero posting. Found by the
+     conservation property on its 35th generated case.
+  2. Negating zero gives -0, which is not 0 under Object.is, so a
+     reversed entry left a balance comparing unequal to zero.
+  3. The boundary guard missed relative imports - exactly the form a
+     developer writes by accident. Found by planting one.
+
+  Two more came from the compiler and linter: an
+  exactOptionalPropertyTypes mismatch the test runner could not see,
+  and dead code left in a test.
+
+STILL TRUE
+  Docker not installed. No commit made.

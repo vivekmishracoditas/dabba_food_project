@@ -1,0 +1,99 @@
+=====================================================================
+Conversation 19
+Date: 2026-12-16
+Topic: Settling the delivery clock time (readiness item 22)
+=====================================================================
+
+USER:
+Delivery clock time
+
+CLAUDE:
+Settled as D-24 and built the fault attribution it was blocking.
+
+THE DECISION
+  Promise       delivered by 13:00 local   <- the only time the
+                                              customer is ever told
+  Grace         15 minutes                 past 13:15 it is LATE
+  Abandonment   45 minutes                 past 13:45 it is NOT
+                                              DELIVERED, not late
+  picked_up_by  derived per stop
+  ready_by      derived per cook, per day
+
+  13:00 fits the Indian office lunch hour and leaves a morning long
+  enough for a home cook to shop and cook. The founders can move the
+  number; nothing depends on 13:00 in particular. What the design
+  depends on is that there IS one, and that the others derive from
+  it.
+
+WHY THREE DEADLINES, NOT ONE
+  This was the actual blocker, not the number.
+
+  MON-5 requires fault be settled by evidence, not argument. With a
+  single deadline the evidence only shows the CHAIN was late, never
+  who made it late. Three deadlines make it arithmetic:
+
+    ready_by     = picked_up_by - kitchen slack
+    picked_up_by = delivered_by - that kitchen's route leg
+    delivered_by = 13:00
+
+  ready_by is per cook per day: a kitchen at the end of a route is
+  legitimately allowed to finish later than one at the start.
+
+FAULT FOLLOWS WHO CONSUMED THE SLACK
+    cook     = min(cook overrun, lateness)
+    rider    = min(max(0, pickup overrun - cook overrun),
+                   lateness - cook)
+    platform = lateness - cook - rider
+
+  Three shares, not two. Each party is charged only for delay it
+  added. The remainder is the case where the kitchen was ready, the
+  rider collected on time, and the box was still late - the route
+  was under-budgeted. The platform planned it, so the platform wears
+  it.
+
+  A rider who inherits a 40-minute delay and claws back 20 is
+  credited, not blamed. That is the whole reason fault follows slack
+  rather than sequence.
+
+A FLAW I FOUND AND FIXED MID-WAY
+  My first implementation captured pickedUpAt and never read it.
+  Every delay the cook had not caused went to the rider, including
+  routing errors that were the platform's. The tell was that the
+  PLATFORM fault value had become unreachable in the late path -
+  dead code in a branch that D-18 explicitly requires.
+  Reworked to the three-way split above. DEL-6 captures three
+  timestamps; the model now uses three.
+
+A LATE COOK IS NOT AUTOMATICALLY A FAULT
+  If the route absorbs a cook's overrun and the box lands by 13:15:
+  on time, nobody compensates, and the overrun is STILL recorded
+  against the cook. It predicts tomorrow's failure without charging
+  anyone for today's non-event.
+
+WHY A GRACE BAND EXISTS AT ALL
+  Section 4.6's arithmetic applies unchanged: a compensation box
+  costs about 2.67x the commission on the box it replaces. Paying
+  out on every two-minute miss would, at a 10% miss rate, eat
+  roughly 27% of commission revenue. Grace keeps CUST-10
+  affordable; accurate attribution keeps it fair.
+
+WHY 45 MINUTES ENDS IT
+  A lunch at 13:45 is still lunch. One at 14:30 is not - the office
+  has gone back to work. Past that the box is treated as never
+  delivered: not charged at all (CUST-7) plus the CUST-10 remedy.
+  Calling it "late" would charge for food nobody could use.
+
+61 TESTS GREEN. 16 new, including properties asserting the three
+shares always sum to the lateness the customer experienced, no
+share is ever negative, compensation happens exactly when someone
+is at fault, and a box is charged for exactly when it usefully
+arrived.
+
+STILL OPEN
+  Per-customer delivery windows. Offices lunching at 12:00 are
+  poorly served by a 13:00 promise. Deferred deliberately: windows
+  turn routing into a time-windowed vehicle routing problem, which
+  is a different and much harder piece of software. Flag the
+  mismatch at signup instead.
+
+  All three numbers are estimates awaiting pilot data (item 3).

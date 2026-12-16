@@ -1,0 +1,78 @@
+=====================================================================
+Conversation 6
+Date: 2026-12-16
+Topic: Blocker answers and resulting decisions
+=====================================================================
+
+USER:
+[Answered all 14 blockers inline]
+  1. Scale - 2000 subscribers, but in start we can go ahead with 15 cooks
+  2. Cut-off - if customer tells in a time window, otherwise we will ask
+     the cook if he can adjust the box to some new customer otherwise
+     customer pay, first 5 such cancellations will be paid by cooks
+  3. Shared subscription - cooks can customise the menu 1-2 days advance
+     and customer decide how many of such box he/she wants
+  4. Reserve capacity - cooks, we will give 1 month support as to
+     understand the cooks the business
+  5. Commission - consider normal, can customize later
+  6. Allergies - every customer should have allergy details and what
+     food he dosent want
+  7. Guarantee remedy - one complement box next time
+  8. Payment rails - UPI or cash
+  9. Price change - one month price will be predefined and next month
+     price will be told 1 week advance
+ 10. Referral - can be added in 2nd phase
+ 11. Service area - every cook can decide that service area according
+     to flexible kilometers in radius
+ 12. FSSAI - will handle separately, consider done
+ 13. Food-safety liability - guidelines, consider standard for now
+ 14. GST - consider done
+
+CLAUDE:
+Recorded all fourteen as D-1..D-14 in:
+  /Users/apple/Desktop/AIAssignment/decisions.md
+and appended the derived requirements to requirements.md as section 9.
+
+INTERPRETATION TAKEN ON SCALE (D-1)
+  Read 2,000 as the design target, not the launch number. 15 cooks
+  support ~300-450 boxes/day, so subscriber growth is gated by cook
+  onboarding. Build sized for 2,000 from the start.
+
+BIGGEST THING THE ANSWERS CREATED
+  MKT-1 - a surplus box marketplace. D-2 says an orphaned box is
+  offered to another customer before anyone is charged, which requires
+  a same-day one-off order channel that does not exist in the original
+  scope. Without buyers, resale never happens and the fallback is
+  always "customer pays".
+
+OTHER NEW SCOPE
+  CUST-15/16 capacity-gated signup and waitlist
+  CUST-17      mandatory dietary profile, hard exclusion in matching
+  CUST-18      box quantity on subscription
+  CUST-19      renewal notice with right to decline a price rise
+  CUST-20      complimentary-box credit
+  COOK-10      menu lock 1-2 days ahead
+  COOK-11      per-cook radius
+  COOK-12      first-month cook support scheme
+  COOK-13      ingredient attestation
+  MON-10       configurable commission
+  MON-11       late-cancellation cost attribution
+  MON-12       cash float and daily settlement
+  MON-13       versioned price per period
+  OPS-5        utilisation ceiling ~80% so dropouts can be absorbed
+
+CONCERNS FLAGGED
+  - D-3 conflicts with D-6: box quantity cannot express different diets
+    for flatmates sharing one subscription. Recommended diet per box.
+  - D-2 charges cooks for the customer's first 5 late cancellations.
+    The pilot lost two cooks over unfairness; this is the same shape.
+  - D-8 cash is the main threat to Shatakshi's month-end tally.
+    Recommended UPI for the monthly advance, cash only for one-offs.
+  - D-6 mandatory and enforced makes allergies a safety guarantee
+    rather than a filter, which carries liability.
+
+SEVEN QUESTIONS LEFT OPEN
+  cut-off hour; scope of "first 5"; mixed diets in a shared
+  subscription; who funds the complimentary box; cash for the monthly
+  advance or one-offs only; the commission number; launch subscriber
+  cap for 15 cooks.

@@ -1,0 +1,77 @@
+=====================================================================
+Conversation 16
+Date: 2026-12-16
+Topic: Wave 0 execution
+=====================================================================
+
+USER:
+Start Wave 0
+
+CLAUDE:
+Built the codebase skeleton at:
+
+  /Users/apple/Desktop/AIAssignment/dabba/
+
+Plus two Wave 0 documents:
+  dabba/docs/testing-strategy.md   QA-001
+  screen-inventory.md              DES-001, 63 screens traced
+
+WAVE 0 STATUS - 9 STORIES, HONESTLY REPORTED
+  SYS-001  DONE      monorepo, conventions, module skeleton,
+                     architectural guards enforced in CI
+  SYS-002  PARTIAL   docker-compose written but UNVERIFIED - Docker is
+                     not installed on this machine. Seed data cannot
+                     exist yet; it needs the schema from BE-002
+  SYS-003  DONE      GitHub Actions running a single verify command
+  SYS-004  PARTIAL   .env.example, secret conventions and test-mode
+                     separation documented. No cloud, payment or maps
+                     accounts exist - readiness item 4
+  SYS-005  NOT DONE  Postgres configured for local use, but migration
+                     tooling is not chosen or installed. It needs a
+                     schema to be meaningful - lands with BE-002
+  DES-001  DONE      63 screens, two-way traceability, blockers marked
+  DES-002  BLOCKED   design system needs brand assets - item 9
+  DES-003  BLOCKED   localisation and literacy - items 6 and 7
+  QA-001   DONE      test strategy, levels, coverage floors, the
+                     invariant table
+
+VERIFIED WORKING, NOT ASSUMED
+  Node 24.22.1, pnpm 12.29.0 via corepack.
+  pnpm verify passes: lint clean, both guards pass, 4 packages build
+  and typecheck, 7 tests green. API health endpoint returns 200 and
+  an unknown path returns 404.
+
+THE GUARDS WERE NEGATIVE-TESTED
+  tools/check-boundaries.mjs enforces two rules from the
+  architecture: the ledger imports no other module, and no floating
+  point in ledger code.
+
+  A deliberately bad file was planted to prove the guards fire. The
+  FIRST version caught the float but MISSED the relative import
+  "../identity/index.js", because the regex only matched paths
+  containing "modules/". That is exactly the form a developer writes
+  by accident. Fixed and retested - now catches all three violations.
+  A guard nobody has watched fail is a guard nobody should trust.
+
+THREE DEVIATIONS FROM THE AGREED STACK, ALL DOCUMENTED
+  1. Turborepo DROPPED. At four small packages it earned nothing and
+     it requires pnpm on PATH, which broke the build on a machine
+     where corepack could not symlink it without sudo. Replaced with
+     pnpm -r via tools/pm.mjs. Revisit if build times justify caching.
+  2. NestJS NOT INSTALLED. The structure is Nest-compatible; wiring
+     lands with BE-003, the first story with real endpoints.
+     Installing a framework two waves before there is anything to
+     serve is dependency without purpose.
+  3. pnpm build-script approval uses allowBuilds in
+     pnpm-workspace.yaml. My first two attempts used the older
+     setting names - Context7 is unauthenticated here, so the current
+     key had to be found by running the tool.
+
+ENVIRONMENT GAPS FOUND
+  - Docker not installed. Nothing needing a database runs locally.
+  - corepack enable pnpm needs write access to /usr/local/bin and
+    asks for a password. corepack pnpm works without it, and the
+    root scripts route through tools/pm.mjs so both paths work.
+
+GIT
+  Repository initialised. No commit made - that is the user's call.

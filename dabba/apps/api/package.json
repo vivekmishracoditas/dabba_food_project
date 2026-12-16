@@ -1,0 +1,22 @@
+{
+  "name": "@dabba/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "dev": "node --watch src/main.ts",
+    "start": "node dist/main.js"
+  },
+  "dependencies": {
+    "@dabba/config": "workspace:*",
+    "@dabba/contracts": "workspace:*",
+    "@dabba/domain": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "fast-check": "^3.23.0"
+  }
+}

@@ -1,0 +1,95 @@
+=====================================================================
+Conversation 9
+Date: 2026-12-16
+Topic: Solution architecture
+=====================================================================
+
+USER:
+start a new session from here and do the next thing Architect the
+solution, and create the doc for that what we are adding and how we
+are going to implement that
+
+CLAUDE:
+Forked a dedicated architecture session - "Architect the Dabba
+solution" (dabba-arch, local_af53341c-539f-4551-84fe-3a028184e89f) -
+forked rather than fresh so it carried the full discovery and every
+decision D-1..D-21 rather than a summary. Briefed to design only,
+trace every section back to requirement IDs, and treat the tech stack
+as a recommendation pending confirmation.
+
+It produced:
+
+  /Users/apple/Desktop/AIAssignment/architecture.md   (779 lines)
+
+No application code written - still held pending go-ahead.
+
+STRUCTURE OF THE DOCUMENT
+   0. The shape of the problem
+   1. System context and components, module breakdown
+   2. Domain model
+   3. Fulfilment engine
+   4. The ledger
+   5. Offline-first rider sync
+   6. Handoff events and fault attribution
+   7. Surplus box marketplace
+   8. Capacity-gated signup and waitlist
+   9. Integration points
+  10. Non-functional
+  11. Technology recommendation (pending confirmation)
+  12. Build sequence
+  13. What designing against the requirements exposed
+
+KEY ARCHITECTURAL POSITIONS TAKEN
+  - Modular monolith on one PostgreSQL instance. At 2,600 boxes/day
+    there is no scale problem, only a correctness problem. Splitting
+    into services would force distributed transactions between money
+    and fulfilment, which is the one thing this system cannot afford.
+  - The box, not the subscription, is the unit of everything - diet,
+    address, price, delivery, billing, compensation. D-17 taken to its
+    conclusion; resolves CUST-9, CUST-18, CUST-5 and CUST-17 at once.
+  - Allocation modelled as min-cost max-flow, so COOK-3 becomes a
+    structural property of the graph rather than a check code has to
+    remember. That rule cost the pilot two cooks.
+  - Price and dietary requirements snapshotted onto the meal order at
+    allocation, never read live.
+  - Ledger is double-entry, append-only, integer paise, postings sum
+    to zero, enforced in the database. Advance money is a liability
+    drawn down per delivered meal. Skips cost nothing to process -
+    CUST-7 is satisfied structurally rather than by refund logic.
+  - Rider app never blocks on network. Outbox pattern, client-generated
+    idempotency keys, two timestamps (device and server), photos on a
+    separate resumable channel so one basement photo cannot stall the
+    queue.
+  - Fault attribution reduced to arithmetic over three timestamps.
+
+BEST FINDING
+  The waitlist (CUST-16) is the demand pool for the surplus box
+  marketplace (MKT-1). Capacity gating creates a queue of people in
+  exactly the right neighbourhoods who want exactly this food and
+  cannot get a subscription yet - which is precisely who should be
+  offered today's orphaned box. Two requirements that looked unrelated
+  solve each other's problem, and it makes the marketplace viable at
+  launch instead of empty.
+
+NINE THINGS THE DESIGN EXPOSED
+   1. D-2's cook allowance cannot be posted to the ledger - the cook's
+      loss is ingredients, which never enter our books. Same shape as
+      the grievance that lost two cooks in the pilot.
+   2. "Before lunch" is load-bearing, not cosmetic. Fault attribution
+      needs promised_by as a clock time. Open item 8 promoted.
+   3. Resale needs route feasibility, not just radius.
+   4. Free trial mechanics were never specified - missed in the
+      blocker list, and MON-6 demands abuse prevention.
+   5. Pause has no billing rule - rollover, expiry or extension.
+   6. Per-box address follows from D-17.
+   7. D-9 quietly overrides COOK-4 on cook price control.
+   8. Box deposit still has no mechanism.
+   9. Rider fault deduction may not be lawful.
+
+NOTES
+  - Context7 was unauthenticated this session, so payment provider
+    specifics (mandate limits, autopay caps, settlement timing, fees)
+    are marked explicitly unverified rather than asserted.
+  - Mermaid diagrams validated structurally - balanced delimiters,
+    valid headers, no reserved identifiers. No renderer available
+    offline, so not rendered. Each diagram carries a text fallback.

@@ -1,0 +1,1624 @@
+[
+ {
+  "id": "SYS-001",
+  "title": "Repository and engineering conventions",
+  "track": "System",
+  "wave": 0,
+  "size": "S",
+  "deps": [],
+  "reqs": [],
+  "file": "system/SYS-001-repository-and-engineering-conventions.md",
+  "order": 1
+ },
+ {
+  "id": "SYS-002",
+  "title": "Local development environment and seed data",
+  "track": "System",
+  "wave": 0,
+  "size": "M",
+  "deps": [
+   "SYS-001"
+  ],
+  "reqs": [],
+  "file": "system/SYS-002-local-development-environment-and-seed-data.md",
+  "order": 2
+ },
+ {
+  "id": "SYS-003",
+  "title": "CI pipeline",
+  "track": "System",
+  "wave": 0,
+  "size": "S",
+  "deps": [
+   "SYS-001"
+  ],
+  "reqs": [],
+  "file": "system/SYS-003-ci-pipeline.md",
+  "order": 3
+ },
+ {
+  "id": "SYS-004",
+  "title": "Environments and secrets management",
+  "track": "System",
+  "wave": 0,
+  "size": "M",
+  "deps": [
+   "SYS-001"
+  ],
+  "reqs": [],
+  "file": "system/SYS-004-environments-and-secrets-management.md",
+  "order": 4
+ },
+ {
+  "id": "SYS-005",
+  "title": "Database provisioning and migration tooling",
+  "track": "System",
+  "wave": 0,
+  "size": "M",
+  "deps": [
+   "SYS-004"
+  ],
+  "reqs": [
+   "MON-7"
+  ],
+  "file": "system/SYS-005-database-provisioning-and-migration-tooling.md",
+  "order": 5
+ },
+ {
+  "id": "DES-001",
+  "title": "Screen inventory and user flows",
+  "track": "Design",
+  "wave": 0,
+  "size": "M",
+  "deps": [],
+  "reqs": [
+   "APP-1",
+   "APP-2",
+   "APP-3",
+   "APP-4",
+   "APP-5"
+  ],
+  "file": "design/DES-001-screen-inventory-and-user-flows.md",
+  "order": 6
+ },
+ {
+  "id": "DES-002",
+  "title": "Design system, tokens and component library",
+  "track": "Design",
+  "wave": 0,
+  "size": "M",
+  "deps": [],
+  "reqs": [],
+  "file": "design/DES-002-design-system-tokens-and-component-library.md",
+  "order": 7
+ },
+ {
+  "id": "DES-003",
+  "title": "Localisation and literacy interaction model",
+  "track": "Design",
+  "wave": 0,
+  "size": "M",
+  "deps": [],
+  "reqs": [
+   "APP-2",
+   "APP-3"
+  ],
+  "file": "design/DES-003-localisation-and-literacy-interaction-model.md",
+  "order": 8
+ },
+ {
+  "id": "QA-001",
+  "title": "Test strategy and environments",
+  "track": "QA",
+  "wave": 0,
+  "size": "M",
+  "deps": [
+   "SYS-003"
+  ],
+  "reqs": [],
+  "file": "qa/QA-001-test-strategy-and-environments.md",
+  "order": 9
+ },
+ {
+  "id": "DES-004",
+  "title": "Subscriber app \u2014 onboarding and subscribe flow",
+  "track": "Design",
+  "wave": 1,
+  "size": "L",
+  "deps": [
+   "DES-001",
+   "DES-002"
+  ],
+  "reqs": [
+   "CUST-1",
+   "CUST-2",
+   "CUST-11",
+   "CUST-15",
+   "CUST-16",
+   "CUST-17",
+   "CUST-18"
+  ],
+  "file": "design/DES-004-subscriber-app-onboarding-and-subscribe-flow.md",
+  "order": 10
+ },
+ {
+  "id": "DES-005",
+  "title": "Subscriber app \u2014 schedule and dietary management",
+  "track": "Design",
+  "wave": 1,
+  "size": "M",
+  "deps": [
+   "DES-001",
+   "DES-002"
+  ],
+  "reqs": [
+   "CUST-3",
+   "CUST-4",
+   "CUST-5",
+   "CUST-6",
+   "CUST-8",
+   "CUST-17"
+  ],
+  "file": "design/DES-005-subscriber-app-schedule-and-dietary-management.md",
+  "order": 11
+ },
+ {
+  "id": "DES-007",
+  "title": "Cook app screens",
+  "track": "Design",
+  "wave": 1,
+  "size": "L",
+  "deps": [
+   "DES-002",
+   "DES-003"
+  ],
+  "reqs": [
+   "COOK-1",
+   "COOK-2",
+   "COOK-4",
+   "COOK-5",
+   "COOK-6",
+   "COOK-10",
+   "COOK-12",
+   "COOK-13"
+  ],
+  "file": "design/DES-007-cook-app-screens.md",
+  "order": 12
+ },
+ {
+  "id": "DES-008",
+  "title": "Rider app screens including offline states",
+  "track": "Design",
+  "wave": 1,
+  "size": "L",
+  "deps": [
+   "DES-002",
+   "DES-003"
+  ],
+  "reqs": [
+   "DEL-1",
+   "DEL-2",
+   "DEL-3",
+   "DEL-4",
+   "DEL-5",
+   "DEL-6"
+  ],
+  "file": "design/DES-008-rider-app-screens-including-offline-states.md",
+  "order": 13
+ },
+ {
+  "id": "DES-009",
+  "title": "Ops and finance console screens",
+  "track": "Design",
+  "wave": 1,
+  "size": "L",
+  "deps": [
+   "DES-001",
+   "DES-002"
+  ],
+  "reqs": [
+   "OPS-1",
+   "OPS-2",
+   "OPS-3",
+   "OPS-4",
+   "MON-7",
+   "APP-5"
+  ],
+  "file": "design/DES-009-ops-and-finance-console-screens.md",
+  "order": 14
+ },
+ {
+  "id": "BE-001",
+  "title": "Money primitives",
+  "track": "Backend",
+  "wave": 1,
+  "size": "S",
+  "deps": [
+   "SYS-005"
+  ],
+  "reqs": [
+   "MON-7"
+  ],
+  "file": "backend/BE-001-money-primitives.md",
+  "order": 15
+ },
+ {
+  "id": "BE-002",
+  "title": "Ledger core \u2014 accounts, journal, postings",
+  "track": "Backend",
+  "wave": 1,
+  "size": "XL",
+  "deps": [
+   "BE-001",
+   "SYS-005"
+  ],
+  "reqs": [
+   "MON-2",
+   "MON-7"
+  ],
+  "file": "backend/BE-002-ledger-core-accounts-journal-postings.md",
+  "order": 16
+ },
+ {
+  "id": "BE-003",
+  "title": "Identity and authentication",
+  "track": "Backend",
+  "wave": 1,
+  "size": "M",
+  "deps": [
+   "SYS-002"
+  ],
+  "reqs": [
+   "COOK-9",
+   "MON-6"
+  ],
+  "file": "backend/BE-003-identity-and-authentication.md",
+  "order": 17
+ },
+ {
+  "id": "BE-004",
+  "title": "Addresses and geocoding",
+  "track": "Backend",
+  "wave": 1,
+  "size": "M",
+  "deps": [
+   "BE-003"
+  ],
+  "reqs": [
+   "CUST-5",
+   "DEL-4",
+   "COOK-11"
+  ],
+  "file": "backend/BE-004-addresses-and-geocoding.md",
+  "order": 18
+ },
+ {
+  "id": "BE-005",
+  "title": "Dietary profiles",
+  "track": "Backend",
+  "wave": 1,
+  "size": "M",
+  "deps": [
+   "BE-003"
+  ],
+  "reqs": [
+   "CUST-8",
+   "CUST-17"
+  ],
+  "file": "backend/BE-005-dietary-profiles.md",
+  "order": 19
+ },
+ {
+  "id": "BE-006",
+  "title": "Subscriptions and subscription boxes",
+  "track": "Backend",
+  "wave": 1,
+  "size": "L",
+  "deps": [
+   "BE-003",
+   "BE-004",
+   "BE-005"
+  ],
+  "reqs": [
+   "CUST-2",
+   "CUST-9",
+   "CUST-18",
+   "CUST-13"
+  ],
+  "file": "backend/BE-006-subscriptions-and-subscription-boxes.md",
+  "order": 20
+ },
+ {
+  "id": "BE-007",
+  "title": "Price periods and versioning",
+  "track": "Backend",
+  "wave": 1,
+  "size": "M",
+  "deps": [
+   "BE-006"
+  ],
+  "reqs": [
+   "COOK-4",
+   "MON-9",
+   "MON-13",
+   "CUST-19"
+  ],
+  "file": "backend/BE-007-price-periods-and-versioning.md",
+  "order": 21
+ },
+ {
+  "id": "BE-008",
+  "title": "Service calendar and working days",
+  "track": "Backend",
+  "wave": 1,
+  "size": "S",
+  "deps": [
+   "SYS-002"
+  ],
+  "reqs": [
+   "CUST-4"
+  ],
+  "file": "backend/BE-008-service-calendar-and-working-days.md",
+  "order": 22
+ },
+ {
+  "id": "BE-009",
+  "title": "Schedule exceptions \u2014 skip, pause, redirect",
+  "track": "Backend",
+  "wave": 1,
+  "size": "L",
+  "deps": [
+   "BE-006",
+   "BE-008"
+  ],
+  "reqs": [
+   "CUST-3",
+   "CUST-4",
+   "CUST-5",
+   "CUST-6",
+   "CUST-7"
+  ],
+  "file": "backend/BE-009-schedule-exceptions-skip-pause-redirect.md",
+  "order": 23
+ },
+ {
+  "id": "BE-010",
+  "title": "Cook capacity and unavailability",
+  "track": "Backend",
+  "wave": 1,
+  "size": "M",
+  "deps": [
+   "BE-003"
+  ],
+  "reqs": [
+   "COOK-2",
+   "COOK-3",
+   "COOK-6",
+   "OPS-5"
+  ],
+  "file": "backend/BE-010-cook-capacity-and-unavailability.md",
+  "order": 24
+ },
+ {
+  "id": "BE-011",
+  "title": "Menus \u2014 weekly plan, daily lock, allergen attestation",
+  "track": "Backend",
+  "wave": 1,
+  "size": "L",
+  "deps": [
+   "BE-003",
+   "BE-005"
+  ],
+  "reqs": [
+   "COOK-1",
+   "COOK-10",
+   "COOK-13",
+   "CUST-17"
+  ],
+  "file": "backend/BE-011-menus-weekly-plan-daily-lock-allergen-attestation.md",
+  "order": 25
+ },
+ {
+  "id": "QA-002",
+  "title": "Ledger invariant and property tests",
+  "track": "QA",
+  "wave": 1,
+  "size": "L",
+  "deps": [
+   "BE-002",
+   "QA-001"
+  ],
+  "reqs": [
+   "MON-7",
+   "MON-2"
+  ],
+  "file": "qa/QA-002-ledger-invariant-and-property-tests.md",
+  "order": 26
+ },
+ {
+  "id": "DES-006",
+  "title": "Subscriber app \u2014 wallet, billing and support",
+  "track": "Design",
+  "wave": 2,
+  "size": "M",
+  "deps": [
+   "DES-001",
+   "DES-002"
+  ],
+  "reqs": [
+   "CUST-7",
+   "CUST-10",
+   "CUST-13",
+   "CUST-14",
+   "CUST-19",
+   "CUST-20"
+  ],
+  "file": "design/DES-006-subscriber-app-wallet-billing-and-support.md",
+  "order": 27
+ },
+ {
+  "id": "DES-010",
+  "title": "Notification, empty and error states",
+  "track": "Design",
+  "wave": 2,
+  "size": "M",
+  "deps": [
+   "DES-002"
+  ],
+  "reqs": [
+   "OPS-2",
+   "CUST-19",
+   "CUST-10"
+  ],
+  "file": "design/DES-010-notification-empty-and-error-states.md",
+  "order": 28
+ },
+ {
+  "id": "BE-012",
+  "title": "Allocation engine core",
+  "track": "Backend",
+  "wave": 2,
+  "size": "XL",
+  "deps": [
+   "BE-009",
+   "BE-010",
+   "BE-008"
+  ],
+  "reqs": [
+   "COOK-3",
+   "OPS-5"
+  ],
+  "file": "backend/BE-012-allocation-engine-core.md",
+  "order": 29
+ },
+ {
+  "id": "BE-013",
+  "title": "Allocation constraints \u2014 dietary and geographic",
+  "track": "Backend",
+  "wave": 2,
+  "size": "L",
+  "deps": [
+   "BE-012",
+   "BE-011",
+   "BE-005",
+   "BE-004"
+  ],
+  "reqs": [
+   "CUST-17",
+   "COOK-11",
+   "COOK-13"
+  ],
+  "file": "backend/BE-013-allocation-constraints-dietary-and-geographic.md",
+  "order": 30
+ },
+ {
+  "id": "BE-014",
+  "title": "Allocation objective \u2014 continuity, proximity, rating",
+  "track": "Backend",
+  "wave": 2,
+  "size": "M",
+  "deps": [
+   "BE-012"
+  ],
+  "reqs": [
+   "COOK-7",
+   "COOK-8",
+   "DEL-1"
+  ],
+  "file": "backend/BE-014-allocation-objective-continuity-proximity-rating.md",
+  "order": 31
+ },
+ {
+  "id": "BE-015",
+  "title": "Allocation runs, determinism and ops overrides",
+  "track": "Backend",
+  "wave": 2,
+  "size": "M",
+  "deps": [
+   "BE-012"
+  ],
+  "reqs": [
+   "OPS-4"
+  ],
+  "file": "backend/BE-015-allocation-runs-determinism-and-ops-overrides.md",
+  "order": 32
+ },
+ {
+  "id": "BE-016",
+  "title": "Same-day reallocation on cook dropout",
+  "track": "Backend",
+  "wave": 2,
+  "size": "L",
+  "deps": [
+   "BE-012",
+   "BE-010"
+  ],
+  "reqs": [
+   "OPS-3",
+   "COOK-6"
+  ],
+  "file": "backend/BE-016-same-day-reallocation-on-cook-dropout.md",
+  "order": 33
+ },
+ {
+  "id": "BE-017",
+  "title": "Unfulfilled box exceptions",
+  "track": "Backend",
+  "wave": 2,
+  "size": "M",
+  "deps": [
+   "BE-012",
+   "BE-010"
+  ],
+  "reqs": [
+   "OPS-2",
+   "OPS-3"
+  ],
+  "file": "backend/BE-017-unfulfilled-box-exceptions.md",
+  "order": 34
+ },
+ {
+  "id": "BE-018",
+  "title": "Meal order lifecycle and state machine",
+  "track": "Backend",
+  "wave": 2,
+  "size": "L",
+  "deps": [
+   "BE-012",
+   "BE-006",
+   "BE-004"
+  ],
+  "reqs": [
+   "CUST-7",
+   "MON-11"
+  ],
+  "file": "backend/BE-018-meal-order-lifecycle-and-state-machine.md",
+  "order": 35
+ },
+ {
+  "id": "QA-003",
+  "title": "Allocation engine invariant tests",
+  "track": "QA",
+  "wave": 2,
+  "size": "L",
+  "deps": [
+   "BE-012",
+   "QA-001"
+  ],
+  "reqs": [
+   "COOK-3",
+   "CUST-17",
+   "COOK-11"
+  ],
+  "file": "qa/QA-003-allocation-engine-invariant-tests.md",
+  "order": 36
+ },
+ {
+  "id": "QA-004",
+  "title": "Pilot data replay harness",
+  "track": "QA",
+  "wave": 2,
+  "size": "L",
+  "deps": [
+   "BE-012",
+   "BE-002"
+  ],
+  "reqs": [
+   "MON-7",
+   "COOK-3"
+  ],
+  "file": "qa/QA-004-pilot-data-replay-harness.md",
+  "order": 37
+ },
+ {
+  "id": "SYS-006",
+  "title": "Observability \u2014 logs, metrics, traces",
+  "track": "System",
+  "wave": 3,
+  "size": "M",
+  "deps": [
+   "BE-018"
+  ],
+  "reqs": [
+   "OPS-2"
+  ],
+  "file": "system/SYS-006-observability-logs-metrics-traces.md",
+  "order": 38
+ },
+ {
+  "id": "SYS-009",
+  "title": "Deployment pipeline and release process",
+  "track": "System",
+  "wave": 3,
+  "size": "M",
+  "deps": [
+   "SYS-003",
+   "SYS-004"
+  ],
+  "reqs": [],
+  "file": "system/SYS-009-deployment-pipeline-and-release-process.md",
+  "order": 39
+ },
+ {
+  "id": "SYS-010",
+  "title": "Mobile build and distribution pipeline",
+  "track": "System",
+  "wave": 3,
+  "size": "M",
+  "deps": [
+   "SYS-003"
+  ],
+  "reqs": [
+   "APP-1",
+   "APP-2",
+   "APP-3"
+  ],
+  "file": "system/SYS-010-mobile-build-and-distribution-pipeline.md",
+  "order": 40
+ },
+ {
+  "id": "BE-021",
+  "title": "Capacity headroom, signup gating and waitlist",
+  "track": "Backend",
+  "wave": 3,
+  "size": "L",
+  "deps": [
+   "BE-010",
+   "BE-006"
+  ],
+  "reqs": [
+   "CUST-15",
+   "CUST-16"
+  ],
+  "file": "backend/BE-021-capacity-headroom-signup-gating-and-waitlist.md",
+  "order": 41
+ },
+ {
+  "id": "FE-001",
+  "title": "Console shell, authentication and navigation",
+  "track": "Frontend",
+  "wave": 3,
+  "size": "M",
+  "deps": [
+   "DES-009",
+   "BE-003"
+  ],
+  "reqs": [
+   "OPS-1",
+   "APP-4"
+  ],
+  "file": "frontend/FE-001-console-shell-authentication-and-navigation.md",
+  "order": 42
+ },
+ {
+  "id": "FE-002",
+  "title": "Daily fulfilment board",
+  "track": "Frontend",
+  "wave": 3,
+  "size": "L",
+  "deps": [
+   "FE-001",
+   "BE-015"
+  ],
+  "reqs": [
+   "OPS-1",
+   "OPS-2"
+  ],
+  "file": "frontend/FE-002-daily-fulfilment-board.md",
+  "order": 43
+ },
+ {
+  "id": "FE-003",
+  "title": "Exception queue and resolution",
+  "track": "Frontend",
+  "wave": 3,
+  "size": "L",
+  "deps": [
+   "FE-001",
+   "BE-017"
+  ],
+  "reqs": [
+   "OPS-2",
+   "OPS-3",
+   "OPS-4"
+  ],
+  "file": "frontend/FE-003-exception-queue-and-resolution.md",
+  "order": 44
+ },
+ {
+  "id": "FE-004",
+  "title": "Cook dropout handling and manual override",
+  "track": "Frontend",
+  "wave": 3,
+  "size": "M",
+  "deps": [
+   "FE-003",
+   "BE-016",
+   "BE-015"
+  ],
+  "reqs": [
+   "OPS-3",
+   "OPS-4"
+  ],
+  "file": "frontend/FE-004-cook-dropout-handling-and-manual-override.md",
+  "order": 45
+ },
+ {
+  "id": "APP-001",
+  "title": "Subscriber app \u2014 shell, authentication, phone verification",
+  "track": "Apps",
+  "wave": 3,
+  "size": "M",
+  "deps": [
+   "SYS-010",
+   "BE-003",
+   "DES-002"
+  ],
+  "reqs": [
+   "CUST-2",
+   "MON-6"
+  ],
+  "file": "apps/APP-001-subscriber-app-shell-authentication-phone-verification.md",
+  "order": 46
+ },
+ {
+  "id": "APP-009",
+  "title": "Cook app \u2014 shell and authentication",
+  "track": "Apps",
+  "wave": 3,
+  "size": "M",
+  "deps": [
+   "SYS-010",
+   "BE-003",
+   "DES-007",
+   "DES-003"
+  ],
+  "reqs": [
+   "COOK-9",
+   "APP-2"
+  ],
+  "file": "apps/APP-009-cook-app-shell-and-authentication.md",
+  "order": 47
+ },
+ {
+  "id": "APP-014",
+  "title": "Rider app \u2014 shell, authentication and offline bootstrap",
+  "track": "Apps",
+  "wave": 3,
+  "size": "L",
+  "deps": [
+   "SYS-010",
+   "BE-003",
+   "DES-008"
+  ],
+  "reqs": [
+   "DEL-5"
+  ],
+  "file": "apps/APP-014-rider-app-shell-authentication-and-offline-bootstrap.md",
+  "order": 48
+ },
+ {
+  "id": "BE-019",
+  "title": "Route building",
+  "track": "Backend",
+  "wave": 4,
+  "size": "L",
+  "deps": [
+   "BE-018",
+   "BE-004"
+  ],
+  "reqs": [
+   "DEL-1",
+   "DEL-2"
+  ],
+  "file": "backend/BE-019-route-building.md",
+  "order": 49
+ },
+ {
+  "id": "BE-020",
+  "title": "Handoff event ingestion",
+  "track": "Backend",
+  "wave": 4,
+  "size": "XL",
+  "deps": [
+   "BE-018"
+  ],
+  "reqs": [
+   "DEL-5",
+   "DEL-6",
+   "MON-5"
+  ],
+  "file": "backend/BE-020-handoff-event-ingestion.md",
+  "order": 50
+ },
+ {
+  "id": "BE-023",
+  "title": "UPI collection, mandates and webhooks",
+  "track": "Backend",
+  "wave": 4,
+  "size": "XL",
+  "deps": [
+   "BE-002",
+   "SYS-004"
+  ],
+  "reqs": [
+   "MON-2",
+   "MON-8"
+  ],
+  "file": "backend/BE-023-upi-collection-mandates-and-webhooks.md",
+  "order": 51
+ },
+ {
+  "id": "BE-031",
+  "title": "Tiffin box tracking",
+  "track": "Backend",
+  "wave": 4,
+  "size": "M",
+  "deps": [
+   "BE-020"
+  ],
+  "reqs": [
+   "DEL-3"
+  ],
+  "file": "backend/BE-031-tiffin-box-tracking.md",
+  "order": 52
+ },
+ {
+  "id": "BE-032",
+  "title": "Notifications service",
+  "track": "Backend",
+  "wave": 4,
+  "size": "L",
+  "deps": [
+   "BE-018"
+  ],
+  "reqs": [
+   "OPS-2",
+   "CUST-19",
+   "CUST-10"
+  ],
+  "file": "backend/BE-032-notifications-service.md",
+  "order": 53
+ },
+ {
+  "id": "BE-033",
+  "title": "Proof upload channel",
+  "track": "Backend",
+  "wave": 4,
+  "size": "M",
+  "deps": [
+   "BE-020"
+  ],
+  "reqs": [
+   "DEL-4",
+   "MON-5"
+  ],
+  "file": "backend/BE-033-proof-upload-channel.md",
+  "order": 54
+ },
+ {
+  "id": "FE-005",
+  "title": "Cook onboarding and management",
+  "track": "Frontend",
+  "wave": 4,
+  "size": "L",
+  "deps": [
+   "FE-001",
+   "BE-010"
+  ],
+  "reqs": [
+   "COOK-9",
+   "COOK-2",
+   "COOK-4",
+   "COOK-12"
+  ],
+  "file": "frontend/FE-005-cook-onboarding-and-management.md",
+  "order": 55
+ },
+ {
+  "id": "FE-006",
+  "title": "Customer and subscription management",
+  "track": "Frontend",
+  "wave": 4,
+  "size": "L",
+  "deps": [
+   "FE-001",
+   "BE-006"
+  ],
+  "reqs": [
+   "CUST-13",
+   "CUST-9",
+   "OPS-4"
+  ],
+  "file": "frontend/FE-006-customer-and-subscription-management.md",
+  "order": 56
+ },
+ {
+  "id": "FE-010",
+  "title": "Waitlist management",
+  "track": "Frontend",
+  "wave": 4,
+  "size": "M",
+  "deps": [
+   "FE-001",
+   "BE-021"
+  ],
+  "reqs": [
+   "CUST-15",
+   "CUST-16"
+  ],
+  "file": "frontend/FE-010-waitlist-management.md",
+  "order": 57
+ },
+ {
+  "id": "APP-002",
+  "title": "Subscriber app \u2014 discovery and subscribe",
+  "track": "Apps",
+  "wave": 4,
+  "size": "XL",
+  "deps": [
+   "APP-001",
+   "DES-004",
+   "BE-021",
+   "BE-023"
+  ],
+  "reqs": [
+   "CUST-1",
+   "CUST-2",
+   "CUST-15",
+   "CUST-18"
+  ],
+  "file": "apps/APP-002-subscriber-app-discovery-and-subscribe.md",
+  "order": 58
+ },
+ {
+  "id": "APP-003",
+  "title": "Subscriber app \u2014 dietary profile per box",
+  "track": "Apps",
+  "wave": 4,
+  "size": "M",
+  "deps": [
+   "APP-001",
+   "BE-005",
+   "DES-004"
+  ],
+  "reqs": [
+   "CUST-8",
+   "CUST-17"
+  ],
+  "file": "apps/APP-003-subscriber-app-dietary-profile-per-box.md",
+  "order": 59
+ },
+ {
+  "id": "APP-004",
+  "title": "Subscriber app \u2014 skip, pause and redirect",
+  "track": "Apps",
+  "wave": 4,
+  "size": "L",
+  "deps": [
+   "APP-001",
+   "BE-009",
+   "DES-005"
+  ],
+  "reqs": [
+   "CUST-3",
+   "CUST-4",
+   "CUST-5",
+   "CUST-6"
+  ],
+  "file": "apps/APP-004-subscriber-app-skip-pause-and-redirect.md",
+  "order": 60
+ },
+ {
+  "id": "APP-010",
+  "title": "Cook app \u2014 weekly menu and daily lock",
+  "track": "Apps",
+  "wave": 4,
+  "size": "L",
+  "deps": [
+   "APP-009",
+   "BE-011"
+  ],
+  "reqs": [
+   "COOK-1",
+   "COOK-10",
+   "COOK-13"
+  ],
+  "file": "apps/APP-010-cook-app-weekly-menu-and-daily-lock.md",
+  "order": 61
+ },
+ {
+  "id": "APP-011",
+  "title": "Cook app \u2014 capacity and unavailability",
+  "track": "Apps",
+  "wave": 4,
+  "size": "M",
+  "deps": [
+   "APP-009",
+   "BE-010"
+  ],
+  "reqs": [
+   "COOK-2",
+   "COOK-3",
+   "COOK-6"
+  ],
+  "file": "apps/APP-011-cook-app-capacity-and-unavailability.md",
+  "order": 62
+ },
+ {
+  "id": "APP-012",
+  "title": "Cook app \u2014 daily orders and ready marking",
+  "track": "Apps",
+  "wave": 4,
+  "size": "L",
+  "deps": [
+   "APP-009",
+   "BE-018",
+   "BE-020"
+  ],
+  "reqs": [
+   "COOK-10",
+   "DEL-6",
+   "MON-5"
+  ],
+  "file": "apps/APP-012-cook-app-daily-orders-and-ready-marking.md",
+  "order": 63
+ },
+ {
+  "id": "APP-015",
+  "title": "Rider app \u2014 route and stop view",
+  "track": "Apps",
+  "wave": 4,
+  "size": "L",
+  "deps": [
+   "APP-014",
+   "BE-019"
+  ],
+  "reqs": [
+   "DEL-1",
+   "DEL-2"
+  ],
+  "file": "apps/APP-015-rider-app-route-and-stop-view.md",
+  "order": 64
+ },
+ {
+  "id": "APP-016",
+  "title": "Rider app \u2014 pickup scanning",
+  "track": "Apps",
+  "wave": 4,
+  "size": "M",
+  "deps": [
+   "APP-014",
+   "BE-020",
+   "BE-031"
+  ],
+  "reqs": [
+   "DEL-1",
+   "DEL-3",
+   "DEL-6"
+  ],
+  "file": "apps/APP-016-rider-app-pickup-scanning.md",
+  "order": 65
+ },
+ {
+  "id": "APP-017",
+  "title": "Rider app \u2014 delivery confirmation and reception handoff",
+  "track": "Apps",
+  "wave": 4,
+  "size": "L",
+  "deps": [
+   "APP-014",
+   "BE-020",
+   "BE-033"
+  ],
+  "reqs": [
+   "DEL-2",
+   "DEL-4",
+   "DEL-6"
+  ],
+  "file": "apps/APP-017-rider-app-delivery-confirmation-and-reception-handoff.md",
+  "order": 66
+ },
+ {
+  "id": "APP-019",
+  "title": "Rider app \u2014 offline queue and sync status",
+  "track": "Apps",
+  "wave": 4,
+  "size": "L",
+  "deps": [
+   "APP-014",
+   "BE-020"
+  ],
+  "reqs": [
+   "DEL-5"
+  ],
+  "file": "apps/APP-019-rider-app-offline-queue-and-sync-status.md",
+  "order": 67
+ },
+ {
+  "id": "QA-005",
+  "title": "Offline and network chaos harness",
+  "track": "QA",
+  "wave": 4,
+  "size": "L",
+  "deps": [
+   "BE-020",
+   "APP-019"
+  ],
+  "reqs": [
+   "DEL-5"
+  ],
+  "file": "qa/QA-005-offline-and-network-chaos-harness.md",
+  "order": 68
+ },
+ {
+  "id": "BE-022",
+  "title": "Delivered-meal posting, commission and GST",
+  "track": "Backend",
+  "wave": 5,
+  "size": "L",
+  "deps": [
+   "BE-002",
+   "BE-018",
+   "BE-007",
+   "BE-006"
+  ],
+  "reqs": [
+   "MON-1",
+   "MON-2",
+   "MON-10"
+  ],
+  "file": "backend/BE-022-delivered-meal-posting-commission-and-gst.md",
+  "order": 69
+ },
+ {
+  "id": "BE-024",
+  "title": "Cash collection and rider float settlement",
+  "track": "Backend",
+  "wave": 5,
+  "size": "L",
+  "deps": [
+   "BE-002",
+   "BE-020"
+  ],
+  "reqs": [
+   "MON-12"
+  ],
+  "file": "backend/BE-024-cash-collection-and-rider-float-settlement.md",
+  "order": 70
+ },
+ {
+  "id": "BE-025",
+  "title": "Weekly cook payout run",
+  "track": "Backend",
+  "wave": 5,
+  "size": "L",
+  "deps": [
+   "BE-022"
+  ],
+  "reqs": [
+   "COOK-5",
+   "MON-3"
+  ],
+  "file": "backend/BE-025-weekly-cook-payout-run.md",
+  "order": 71
+ },
+ {
+  "id": "BE-028",
+  "title": "Refunds and subscription cancellation",
+  "track": "Backend",
+  "wave": 5,
+  "size": "M",
+  "deps": [
+   "BE-023",
+   "BE-006"
+  ],
+  "reqs": [
+   "CUST-13",
+   "CUST-4"
+  ],
+  "file": "backend/BE-028-refunds-and-subscription-cancellation.md",
+  "order": 72
+ },
+ {
+  "id": "BE-029",
+  "title": "Surplus box marketplace",
+  "track": "Backend",
+  "wave": 5,
+  "size": "XL",
+  "deps": [
+   "BE-018",
+   "BE-021",
+   "BE-019"
+  ],
+  "reqs": [
+   "MKT-1"
+  ],
+  "file": "backend/BE-029-surplus-box-marketplace.md",
+  "order": 73
+ },
+ {
+  "id": "APP-005",
+  "title": "Subscriber app \u2014 wallet and billing history",
+  "track": "Apps",
+  "wave": 5,
+  "size": "M",
+  "deps": [
+   "APP-001",
+   "BE-022",
+   "DES-006"
+  ],
+  "reqs": [
+   "CUST-7",
+   "MON-2"
+  ],
+  "file": "apps/APP-005-subscriber-app-wallet-and-billing-history.md",
+  "order": 74
+ },
+ {
+  "id": "APP-007",
+  "title": "Subscriber app \u2014 renewal and price-change notice",
+  "track": "Apps",
+  "wave": 5,
+  "size": "M",
+  "deps": [
+   "APP-001",
+   "BE-007",
+   "BE-032"
+  ],
+  "reqs": [
+   "CUST-19",
+   "MON-13"
+  ],
+  "file": "apps/APP-007-subscriber-app-renewal-and-price-change-notice.md",
+  "order": 75
+ },
+ {
+  "id": "APP-013",
+  "title": "Cook app \u2014 earnings and statement",
+  "track": "Apps",
+  "wave": 5,
+  "size": "M",
+  "deps": [
+   "APP-009",
+   "BE-025"
+  ],
+  "reqs": [
+   "COOK-5",
+   "MON-3"
+  ],
+  "file": "apps/APP-013-cook-app-earnings-and-statement.md",
+  "order": 76
+ },
+ {
+  "id": "APP-018",
+  "title": "Rider app \u2014 box collection",
+  "track": "Apps",
+  "wave": 5,
+  "size": "M",
+  "deps": [
+   "APP-014",
+   "BE-031"
+  ],
+  "reqs": [
+   "DEL-3"
+  ],
+  "file": "apps/APP-018-rider-app-box-collection.md",
+  "order": 77
+ },
+ {
+  "id": "APP-020",
+  "title": "Rider app \u2014 cash collection",
+  "track": "Apps",
+  "wave": 5,
+  "size": "M",
+  "deps": [
+   "APP-014",
+   "BE-024"
+  ],
+  "reqs": [
+   "MON-12"
+  ],
+  "file": "apps/APP-020-rider-app-cash-collection.md",
+  "order": 78
+ },
+ {
+  "id": "QA-006",
+  "title": "End-to-end daily cycle test",
+  "track": "QA",
+  "wave": 5,
+  "size": "L",
+  "deps": [
+   "BE-022",
+   "BE-020",
+   "BE-019"
+  ],
+  "reqs": [
+   "OPS-3",
+   "DEL-2",
+   "MON-2"
+  ],
+  "file": "qa/QA-006-end-to-end-daily-cycle-test.md",
+  "order": 79
+ },
+ {
+  "id": "SYS-007",
+  "title": "Alerting for the 22:00\u201313:00 critical window",
+  "track": "System",
+  "wave": 6,
+  "size": "S",
+  "deps": [
+   "SYS-006"
+  ],
+  "reqs": [
+   "OPS-2"
+  ],
+  "file": "system/SYS-007-alerting-for-the-22-00-13-00-critical-window.md",
+  "order": 80
+ },
+ {
+  "id": "SYS-008",
+  "title": "Backup, restore and data retention",
+  "track": "System",
+  "wave": 6,
+  "size": "S",
+  "deps": [
+   "SYS-005"
+  ],
+  "reqs": [
+   "MON-7"
+  ],
+  "file": "system/SYS-008-backup-restore-and-data-retention.md",
+  "order": 81
+ },
+ {
+  "id": "BE-026",
+  "title": "Late-cancellation waterfall and absorbed cancellations",
+  "track": "Backend",
+  "wave": 6,
+  "size": "XL",
+  "deps": [
+   "BE-002",
+   "BE-009",
+   "BE-018",
+   "BE-029"
+  ],
+  "reqs": [
+   "MON-11",
+   "CUST-7"
+  ],
+  "file": "backend/BE-026-late-cancellation-waterfall-and-absorbed-cancellations.md",
+  "order": 82
+ },
+ {
+  "id": "BE-027",
+  "title": "Compensation credits and fault attribution",
+  "track": "Backend",
+  "wave": 6,
+  "size": "L",
+  "deps": [
+   "BE-002",
+   "BE-020"
+  ],
+  "reqs": [
+   "CUST-10",
+   "CUST-20",
+   "MON-4",
+   "MON-5"
+  ],
+  "file": "backend/BE-027-compensation-credits-and-fault-attribution.md",
+  "order": 83
+ },
+ {
+  "id": "BE-030",
+  "title": "Reconciliation and trial balance reporting",
+  "track": "Backend",
+  "wave": 6,
+  "size": "L",
+  "deps": [
+   "BE-022",
+   "BE-024",
+   "BE-026"
+  ],
+  "reqs": [
+   "MON-7"
+  ],
+  "file": "backend/BE-030-reconciliation-and-trial-balance-reporting.md",
+  "order": 84
+ },
+ {
+  "id": "FE-007",
+  "title": "Complaint queue and compensation",
+  "track": "Frontend",
+  "wave": 6,
+  "size": "L",
+  "deps": [
+   "FE-001",
+   "BE-027"
+  ],
+  "reqs": [
+   "CUST-10",
+   "CUST-14",
+   "MON-4"
+  ],
+  "file": "frontend/FE-007-complaint-queue-and-compensation.md",
+  "order": 85
+ },
+ {
+  "id": "FE-008",
+  "title": "Finance \u2014 trial balance and drill-down",
+  "track": "Frontend",
+  "wave": 6,
+  "size": "XL",
+  "deps": [
+   "FE-001",
+   "BE-030"
+  ],
+  "reqs": [
+   "MON-7"
+  ],
+  "file": "frontend/FE-008-finance-trial-balance-and-drill-down.md",
+  "order": 86
+ },
+ {
+  "id": "FE-009",
+  "title": "Finance \u2014 payout runs and cash settlement",
+  "track": "Frontend",
+  "wave": 6,
+  "size": "L",
+  "deps": [
+   "FE-001",
+   "BE-025",
+   "BE-024"
+  ],
+  "reqs": [
+   "MON-3",
+   "MON-12",
+   "COOK-5"
+  ],
+  "file": "frontend/FE-009-finance-payout-runs-and-cash-settlement.md",
+  "order": 87
+ },
+ {
+  "id": "APP-006",
+  "title": "Subscriber app \u2014 complaints and compensation",
+  "track": "Apps",
+  "wave": 6,
+  "size": "M",
+  "deps": [
+   "APP-001",
+   "BE-027",
+   "DES-006"
+  ],
+  "reqs": [
+   "CUST-10",
+   "CUST-14",
+   "CUST-20"
+  ],
+  "file": "apps/APP-006-subscriber-app-complaints-and-compensation.md",
+  "order": 88
+ },
+ {
+  "id": "APP-008",
+  "title": "Subscriber app \u2014 waitlist and one-off surplus box",
+  "track": "Apps",
+  "wave": 6,
+  "size": "L",
+  "deps": [
+   "APP-001",
+   "BE-021",
+   "BE-029"
+  ],
+  "reqs": [
+   "CUST-16",
+   "MKT-1"
+  ],
+  "file": "apps/APP-008-subscriber-app-waitlist-and-one-off-surplus-box.md",
+  "order": 89
+ },
+ {
+  "id": "QA-007",
+  "title": "Money reconciliation test suite",
+  "track": "QA",
+  "wave": 6,
+  "size": "L",
+  "deps": [
+   "BE-030",
+   "QA-002"
+  ],
+  "reqs": [
+   "MON-7",
+   "MON-11",
+   "MON-12"
+  ],
+  "file": "qa/QA-007-money-reconciliation-test-suite.md",
+  "order": 90
+ },
+ {
+  "id": "QA-008",
+  "title": "Device matrix testing",
+  "track": "QA",
+  "wave": 6,
+  "size": "M",
+  "deps": [
+   "SYS-010",
+   "APP-014"
+  ],
+  "reqs": [
+   "APP-2",
+   "APP-3",
+   "DEL-5"
+  ],
+  "file": "qa/QA-008-device-matrix-testing.md",
+  "order": 91
+ },
+ {
+  "id": "QA-009",
+  "title": "Literacy and accessibility testing with real users",
+  "track": "QA",
+  "wave": 6,
+  "size": "M",
+  "deps": [
+   "APP-009",
+   "DES-003"
+  ],
+  "reqs": [
+   "APP-2",
+   "APP-3"
+  ],
+  "file": "qa/QA-009-literacy-and-accessibility-testing-with-real-users.md",
+  "order": 92
+ },
+ {
+  "id": "QA-010",
+  "title": "Load and soak testing at target scale",
+  "track": "QA",
+  "wave": 7,
+  "size": "M",
+  "deps": [
+   "QA-006"
+  ],
+  "reqs": [],
+  "file": "qa/QA-010-load-and-soak-testing-at-target-scale.md",
+  "order": 93
+ },
+ {
+  "id": "QA-011",
+  "title": "User acceptance testing with cooks, riders and ops",
+  "track": "QA",
+  "wave": 7,
+  "size": "L",
+  "deps": [
+   "QA-009",
+   "QA-006",
+   "FE-002"
+  ],
+  "reqs": [
+   "OPS-1",
+   "COOK-2",
+   "DEL-5"
+  ],
+  "file": "qa/QA-011-user-acceptance-testing-with-cooks-riders-and-ops.md",
+  "order": 94
+ }
+]
